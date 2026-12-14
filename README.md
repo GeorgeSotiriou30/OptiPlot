@@ -1,6 +1,13 @@
 # OptiPlot
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge)](https://georgesotiriou30.github.io/OptiPlot/)
+[![Deploy to GitHub Pages](https://github.com/GeorgeSotiriou30/OptiPlot/actions/workflows/deploy.yml/badge.svg)](https://github.com/GeorgeSotiriou30/OptiPlot/actions/workflows/deploy.yml)
+
 **OptiPlot** is a client-side web application for solving and visualizing Linear Programming (LP) problems. Define an objective function and linear constraints, inspect the 2D feasible region interactively, step through every Standard / Two-Phase Simplex tableau, and export the solution as Markdown or JSON.
+
+🔗 **Live Demo:** [https://georgesotiriou30.github.io/OptiPlot/](https://georgesotiriou30.github.io/OptiPlot/)
+
+![OptiPlot — 2D Feasible Region and Simplex Stepper](./docs/screenshot.png)
 
 ## Implemented Features
 
