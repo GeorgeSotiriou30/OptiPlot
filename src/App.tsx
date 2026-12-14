@@ -1,8 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
+import { ExportControls } from './components/ExportControls';
 import { Plot2D } from './components/Plot2D';
 import { ProblemForm } from './components/ProblemForm';
 import type { ConstraintDraft, ProblemDraft } from './components/ProblemForm';
 import { ResultSummary } from './components/ResultSummary';
+import { SimplexStepper } from './components/SimplexStepper';
 import { computeGeometry2D } from './core/geometry2d';
 import { formatNumber } from './core/numbers';
 import { PRESETS, cloneProblem, getPresetById } from './core/presets';
@@ -93,6 +95,7 @@ export function App() {
   const [lastValidProblem, setLastValidProblem] = useState<LPProblem>(() =>
     cloneProblem(initialPreset.problem)
   );
+  const [stepIndex, setStepIndex] = useState<number>(0);
 
   const parsed = useMemo(() => parseDraft(draft), [draft]);
   const activeProblem = parsed.problem ?? lastValidProblem;
@@ -109,6 +112,7 @@ export function App() {
     const nextParsed = parseDraft(nextDraft);
     if (nextParsed.problem) {
       setLastValidProblem(nextParsed.problem);
+      setStepIndex(0);
     }
   }
 
@@ -119,6 +123,7 @@ export function App() {
     setActivePresetId(preset.id);
     setDraft(problemToDraft(cloned));
     setLastValidProblem(cloned);
+    setStepIndex(0);
   }
 
   function handleSenseChange(sense: OptimizationSense): void {
@@ -174,27 +179,37 @@ export function App() {
         </p>
       </header>
 
-      <main className="workspace-grid">
-        <div className="workspace-left">
-          <ProblemForm
-            presets={PRESETS}
-            activePresetId={activePresetId}
-            draft={draft}
-            invalidFields={parsed.invalidFields}
-            errorMessage={parsed.errorMessage}
-            onSelectPreset={handleSelectPreset}
-            onSenseChange={handleSenseChange}
-            onObjectiveChange={handleObjectiveChange}
-            onConstraintChange={handleConstraintChange}
-            onAddConstraint={handleAddConstraint}
-            onRemoveConstraint={handleRemoveConstraint}
-          />
+      <main className="main-stack">
+        <div className="workspace-grid">
+          <div className="workspace-left">
+            <ProblemForm
+              presets={PRESETS}
+              activePresetId={activePresetId}
+              draft={draft}
+              invalidFields={parsed.invalidFields}
+              errorMessage={parsed.errorMessage}
+              onSelectPreset={handleSelectPreset}
+              onSenseChange={handleSenseChange}
+              onObjectiveChange={handleObjectiveChange}
+              onConstraintChange={handleConstraintChange}
+              onAddConstraint={handleAddConstraint}
+              onRemoveConstraint={handleRemoveConstraint}
+            />
+          </div>
+
+          <div className="workspace-right">
+            <ResultSummary result={solverResult} isStale={parsed.problem === null} />
+            <Plot2D problem={activeProblem} solverResult={solverResult} geometry={geometry} />
+          </div>
         </div>
 
-        <div className="workspace-right">
-          <ResultSummary result={solverResult} isStale={parsed.problem === null} />
-          <Plot2D problem={activeProblem} solverResult={solverResult} geometry={geometry} />
-        </div>
+        <SimplexStepper
+          steps={solverResult.steps}
+          currentIndex={stepIndex}
+          onChangeIndex={setStepIndex}
+        />
+
+        <ExportControls problem={activeProblem} result={solverResult} />
       </main>
     </div>
   );

@@ -626,3 +626,282 @@ body {
   border-top: 2.5px dashed #d97706;
   border-radius: 0;
 }
+
+/* Main Vertical Stack */
+.main-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Simplex Tableau Stepper */
+.stepper-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.stepper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stepper-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.phase-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+}
+
+.phase-badge--phase1 {
+  background: var(--multiple-soft);
+  color: var(--multiple);
+  border: 1px solid #c7d2fe;
+}
+
+.phase-badge--phase2 {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+}
+
+.stepper-controls {
+  display: inline-flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.step-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.7rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.step-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pivot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pivot-pill {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.pivot-pill--entering {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.pivot-pill--leaving {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.pivot-pill--element {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.tableau-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.tableau-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau-table th,
+.tableau-table td {
+  padding: 0.55rem 0.75rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tableau-table thead th {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.tableau-basis-col,
+.tableau-basis-cell {
+  text-align: left !important;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-alt);
+  border-right: 1.5px solid var(--border-strong);
+}
+
+.tableau-rhs-header,
+.tableau-rhs-cell {
+  border-left: 1.5px solid var(--border-strong);
+  font-weight: 600;
+}
+
+.tableau-ratio-header,
+.tableau-ratio-cell {
+  border-left: 1px dashed var(--border-strong);
+}
+
+.tableau-pivot-col-header {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+
+.tableau-pivot-col {
+  background: #eff6ff;
+}
+
+.tableau-pivot-row td,
+.tableau-pivot-row th {
+  background: #fefce8;
+}
+
+.tableau-pivot-row td.tableau-pivot-cell {
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px #16a34a;
+}
+
+.tableau-ratio-muted {
+  color: var(--text-muted);
+}
+
+.tableau-ratio-winner {
+  color: #15803d !important;
+  font-weight: 800;
+  background: #dcfce7 !important;
+}
+
+.tableau-obj-row th,
+.tableau-obj-row td {
+  border-top: 2px solid var(--border-strong);
+  border-bottom: none;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+.tableau-obj-row td.tableau-pivot-col {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.stepper-explanation {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3.5px solid var(--primary);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.empty-stepper {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Export Controls */
+.export-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.export-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.export-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-export {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-export:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.export-feedback {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.export-feedback--error {
+  color: #b91c1c;
+}
